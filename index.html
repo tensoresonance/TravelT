@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAVEL ARCADE｜旅行遊戲儀表板</title>
+<meta name="description" content="把旅行規劃變成闖關遊戲的互動儀表板">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%234fa9e6'/%3E%3Cpath d='M1 2h2v1h2V2h2v2H6v1H5v1H3V5H2V4H1z' fill='%23ffe066'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<div class="cabinet">
+  <header class="marquee">
+    <div class="marquee-deco" aria-hidden="true"><span data-px="star"></span><span data-px="heart"></span><span data-px="star"></span></div>
+    <div class="marquee-title">
+      <p class="en-deco">★ INSERT COIN TO TRAVEL ★</p>
+      <h1>TRAVEL ARCADE</h1>
+      <p class="zh-sub">旅行遊戲儀表板</p>
+    </div>
+    <div class="marquee-deco" aria-hidden="true"><span data-px="coin"></span><span data-px="pad"></span><span data-px="coin"></span></div>
+  </header>
+
+  <section class="hud" id="hud" aria-label="遊戲狀態"></section>
+
+  <nav class="tabs" id="tabs" aria-label="主選單"></nav>
+
+  <main class="screen" id="screen"></main>
+
+  <footer class="controls">
+    <div class="dpad" aria-label="方向鍵">
+      <button class="dp up" data-act="pad" data-dir="up" aria-label="向上捲動">▲</button>
+      <button class="dp left" data-act="pad" data-dir="left" aria-label="上一個分頁">◀</button>
+      <span class="dp mid" aria-hidden="true"></span>
+      <button class="dp right" data-act="pad" data-dir="right" aria-label="下一個分頁">▶</button>
+      <button class="dp down" data-act="pad" data-dir="down" aria-label="向下捲動">▼</button>
+    </div>
+    <div class="save-box">
+      <p class="en-deco" id="saveState">SAVE DATA</p>
+      <div class="save-btns">
+        <button class="btn sm" data-act="export">匯出存檔</button>
+        <button class="btn sm" data-act="import">匯入存檔</button>
+        <button class="btn sm danger" data-act="reset">重置</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="ab">
+      <button class="round b" data-act="btnB" aria-label="B 鍵：回到旅行設定"><b>B</b><small>設定</small></button>
+      <button class="round a" data-act="generate" aria-label="A 鍵：生成旅行關卡"><b>A</b><small>生成</small></button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="win modal-win" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="win-bar"><span id="modalTitle">CONFIRM</span><span class="win-dots" aria-hidden="true">■ ■ ■</span></div>
+    <div class="win-body">
+      <p id="modalMsg"></p>
+      <div class="row end">
+        <button class="btn" data-act="modalNo">取消</button>
+        <button class="btn primary" data-act="modalYes">確定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/storage.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
