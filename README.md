@@ -1,5 +1,9 @@
 # TRAVEL ARCADE｜旅行遊戲儀表板
 
+首頁世界地圖從香港出發。用「匯入足跡」載入個人地圖 JSON，以「＋ 留一筆」新增足跡、計劃及待探索目的地。地圖獨立存檔，重置旅行設定不會清除地圖。請勿提交私人存檔至公開儲存庫。
+
+地圖資料：[Natural Earth / world-atlas](https://github.com/topojson/world-atlas)、[world-countries](https://github.com/mledoze/countries)、[GeoNames](https://www.geonames.org/) 經 [cities.json](https://github.com/lutangar/cities.json) 選取城市座標（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。如需重建地圖依賴，執行 npm ci 及 npm run build，網站本身可直接開啟。
+
 把旅行規劃變成闖關遊戲的互動儀表板。韓系 K-POP × Y2K × 復古街機風格，純前端（HTML / CSS / JavaScript），不需要建置或後端。
 
 ## 功能

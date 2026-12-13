@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./atlas.css?v=1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -25,6 +26,7 @@
     <div class="marquee-deco" aria-hidden="true"><span data-px="coin"></span><span data-px="pad"></span><span data-px="coin"></span></div>
   </header>
 
+  <div id="atlas"></div>
   <section class="hud" id="hud" aria-label="遊戲狀態"></section>
 
   <nav class="tabs" id="tabs" aria-label="主選單"></nav>
@@ -69,7 +71,9 @@
   </div>
 </div>
 
-<script src="./js/storage.js"></script>
+<script src="./js/storage.js?v=2"></script>
 <script src="./js/app.js"></script>
+<script src="./js/geo.js"></script>
+<script src="./js/atlas.js?v=1"></script>
 </body>
 </html>

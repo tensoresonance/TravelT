@@ -1,0 +1,19 @@
+{
+  "name": "travelt",
+  "version": "1.0.0",
+  "description": "把旅行規劃變成闖關遊戲的互動儀表板。韓系 K-POP × Y2K × 復古街機風格，純前端（HTML / CSS / JavaScript），不需要建置或後端。",
+  "scripts": {
+    "build": "node build-atlas.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "devDependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
+    "world-countries": "^5.1.0"
+  }
+}

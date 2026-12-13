@@ -1,0 +1,44 @@
+#atlas{margin-top:18px}
+#atlas .win{border-radius:12px;overflow:hidden}
+#atlas button{cursor:pointer}
+#atlas #fold,.modify{background:none;border:0;font-size:14px}
+#book{padding:16px}
+.aline,#filters>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px;justify-content:space-between}
+#atlas h2{font-size:clamp(18px,2vw,25px);font-weight:400;overflow-wrap:anywhere}
+#filters{margin:16px 0 10px}
+#filters>div{gap:6px;justify-content:flex-start}
+#filters button{border:2px solid #151515;background:white;padding:4px 9px;border-radius:6px;font-size:14px}
+#filters button[aria-pressed=true]{background:var(--tint);box-shadow:0 2px #151515}
+#people button:not(:first-child):before{content:'';display:inline-block;background:var(--tint);border:1px solid;width:10px;height:10px;margin-right:5px}
+#spread{display:grid;grid-template-columns:minmax(0,3fr) minmax(230px,1fr);border:2px solid;overflow:hidden}
+#sea{position:relative;background:radial-gradient(#a2cbe3 1px,transparent 1.2px) 0 0/12px 12px,#ddf3ff;display:grid;align-items:center;padding:4px 0 30px}
+#globe{width:100%;display:block;touch-action:none;cursor:grab}
+#lens{position:absolute;bottom:7px;left:9px;display:flex;gap:6px}
+#lens button{background:white;border:2px solid;box-shadow:0 2px;border-radius:4px;min-width:32px;height:30px;font-size:14px}
+#atlas aside{border-left:2px solid;padding:12px;display:flex;flex-direction:column;background:#fffdf2;min-width:0}
+#entries{position:relative;flex:1;height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px}
+#entries p{font-size:15px;line-height:1.8;margin-top:15px}
+.entry{display:flex;border-bottom:1px dashed #a7a799;border-left:5px solid var(--tint);margin-bottom:6px;background:white}
+.entry.chosen,.entry:hover{background:#fff1a9}
+.locate{min-width:0;flex:1;text-align:left;border:0;background:none;padding:8px;overflow-wrap:anywhere}
+.locate small{margin-right:8px;color:#505670}
+.locate span{display:block;font-size:14px}
+.modify{flex:none;text-decoration:underline}
+.fine{font-size:13px;color:#414959;margin-top:10px}
+#atlas dialog{width:min(430px,95%);border:3px solid;padding:20px;box-shadow:5px 5px;border-radius:12px;overscroll-behavior:contain}
+#atlas dialog::backdrop{background:#14223899}
+#atlas dialog label,#atlas dialog details,#atlas dialog p{display:block;margin:10px 0}
+@media(min-width:851px){
+ #atlas aside{position:relative}
+ #entries{position:absolute;inset:50px 10px 10px;height:auto}
+}
+@media(max-width:850px){
+ #spread{grid-template-columns:1fr}
+ #atlas aside{border-left:0;border-top:2px solid}
+ #entries{flex:none;height:155px}
+ #book{padding:9px}
+ #filters button{font-size:13px;padding:5px}
+ #atlas h2{font-size:17px}
+ #atlas #filters>div{gap:4px}
+ #sea{padding-bottom:42px}
+}

@@ -11,6 +11,10 @@
   } catch (e) {
     store = null;
   }
+  window.journalStore = {
+    read: function () { return store ? JSON.parse(store.getItem('travelt-atlas-v1')) : null; },
+    write: function (value) { if (!store) return false; store.setItem('travelt-atlas-v1', JSON.stringify(value)); return true; }
+  };
   window.TAStore = {
     persistent: !!store,
     load: function () {
