@@ -24,7 +24,7 @@ root.innerHTML=`
 <div class="aline" id="filters"><div id="people"></div><div id="times"></div></div>
 <div id="spread">
 <div id="sea"><svg id="globe" viewBox="0 0 800 406" aria-label="可縮放的世界地圖，香港為起點"></svg>
-<div id="lens"><button aria-label="放大">＋</button><button aria-label="縮小">−</button><button>全圖</button><button>香港</button></div></div>
+<div id="lens"><button aria-label="放大">＋</button><button aria-label="縮小">−</button><button>全圖</button><button>香港</button><button id="hoverMode" aria-pressed="true" title="停留放大，移開還原；滾輪可自由縮放">懸停放大：開</button></div></div>
 <aside><div class="aline"><strong id="count"></strong><button class="btn sm primary" id="add">＋ 留一筆</button></div><div id="entries"></div></aside>
 </div>
 <div class="aline fine"><span id="saved" role="status"></span><span>國家／地區以代表點標示 · <a target="_blank" rel="noopener" href="https://github.com/topojson/world-atlas">Natural Earth</a> / <a target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a></span></div>
@@ -49,7 +49,46 @@ let transform=zoomIdentity;
 const behavior=zoom().scaleExtent([1,32]).translateExtent([[0,0],[800,406]]).on('zoom',e=>{
   transform=e.transform;world.attr('transform',transform);position();
 });
-svg.call(behavior).on('wheel.zoom',null);
+svg.call(behavior);
+// Preview only while hovering. Any intentional navigation owns the view.
+let timer,frame,prior=null,enabled=true,armed=false;
+const mode=$('#hoverMode'), globe=svg.node();
+mode.hidden=!matchMedia('(any-hover: hover)').matches;
+function stopPreview(restore=false){
+ clearTimeout(timer);cancelAnimationFrame(frame);armed=false;
+ const origin=prior;prior=null;
+ if(restore&&origin)animateTo(origin);
+}
+function animateTo(target){
+ const start=transform,at=performance.now();
+ function tick(now){
+  const u=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,(now-at)/210));
+  const mix=(a,b)=>a+(b-a)*(1-(1-u)**3);
+  svg.call(behavior.transform,u===1?target:zoomIdentity.translate(mix(start.x,target.x),mix(start.y,target.y)).scale(mix(start.k,target.k)));
+  if(u<1)frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+}
+function schedule(e){
+ if(!armed||e.pointerType!=='mouse'||e.buttons)return;
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+  if(!armed||!globe.matches(':hover')||transform.k>=32)return;
+  armed=false;prior=transform;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(globe.getScreenCTM().inverse());
+  const factor=Math.min(1.8,32/prior.k);
+  animateTo(zoomIdentity.translate(p.x+(prior.x-p.x)*factor,p.y+(prior.y-p.y)*factor).scale(prior.k*factor));
+ },380);
+}
+globe.addEventListener('pointerenter',e=>{if(enabled&&e.pointerType==='mouse'&&!e.buttons){armed=true;schedule(e)}});
+globe.addEventListener('pointermove',schedule);
+globe.addEventListener('pointerleave',()=>{if(armed||prior)stopPreview(true)});
+for(const event of ['pointerdown','wheel'])globe.addEventListener(event,()=>stopPreview(),{capture:true,passive:true});
+root.addEventListener('click',e=>{if(e.target.closest('#lens button:not(#hoverMode),.locate'))stopPreview()},true);
+mode.onclick=e=>{
+ e.stopPropagation();enabled=!enabled;mode.setAttribute('aria-pressed',String(enabled));
+ mode.textContent='懸停放大：'+(enabled?'開':'關');
+};
 function position(){markers.selectAll('g').attr('transform',d=>'translate('+transform.apply(proj(d.xy))+')')}
 function focus(xy,k=5){const [x,y]=proj(xy);svg.call(behavior.transform,zoomIdentity.translate(400,203).scale(k).translate(-x,-y))}
 $('#lens').onclick=e=>{const i=[...e.currentTarget.children].indexOf(e.target);
